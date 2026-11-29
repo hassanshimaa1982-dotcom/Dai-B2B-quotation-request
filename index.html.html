@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dai B2B Quotation Request</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, calm, premium — a training house speaking to institutions
+   IDEA: an engraved request card from the Dai brand — black and gold letterhead
+   PICTURE: the form itself, under a black gold-lettered header carrying the logo
+   COLOUR and TYPE: brand black #0b0b0b, gold #c9a24a, paper white; Reem Kufi titles, Plex Sans Arabic body
+   LAYOUT: one centred calm column of numbered sections, sticky submit bar on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#0b0b0b);--card:light-dark(#ffffff,#151413);--ink:light-dark(#17150f,#efe9dc);--mute:light-dark(#6b6457,#a39a88);--line:light-dark(#e3ddd0,#2c2922);--gold:#c9a24a;--gold-d:light-dark(#8a6a1f,#e0bd6a);--field:light-dark(#fbfaf7,#1c1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+header{background:#0b0b0b;color:#efe9dc;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(60px,8vw,96px);text-align:center;border-bottom:1px solid #2c2922}
+header img{width:clamp(130px,26vw,190px);height:auto;display:block;margin:0 auto 14px;border-radius:12px}
+h1{font:700 clamp(28px,5vw,42px)/1.15 "Reem Kufi","IBM Plex Sans Arabic",sans-serif;margin:0 0 8px;color:#e0bd6a;text-wrap:balance}
+header p{margin:0 auto;max-width:620px;color:#cfc6b3}
+header .en{direction:ltr;font-size:14px;color:#a39a88;margin-top:6px}
+main{max-width:760px;margin:calc(-1 * clamp(40px,6vw,64px)) auto 0;padding:0 16px 120px}
+form{display:grid;gap:18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3.5vw,32px)}
+h2{font:700 21px/1.3 "Reem Kufi","IBM Plex Sans Arabic",sans-serif;margin:0 0 4px;display:flex;gap:10px;align-items:center}
+h2 b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-d);font:700 15px "IBM Plex Sans Arabic";flex:none}
+.sub{color:var(--mute);font-size:14px;margin:0 0 18px}
+.q{margin-top:18px}
+.q>label,.q>.lab{display:block;font-weight:500;margin-bottom:6px}
+.en{direction:ltr;unicode-bidi:isolate;font-size:13px;color:var(--mute);font-weight:400;margin-inline-start:6px}
+.req{color:#c0392b;white-space:nowrap}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=url],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.row .q{margin-top:18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--field);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.opts input{accent-color:var(--gold);width:18px;height:18px;margin:0}
+.opts label:has(input:checked){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card))}
+.opts input:focus-visible{outline:2px solid var(--gold)}
+.other{margin-top:8px;display:none}
+.other.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:500;color:var(--mute);font-size:13px;text-align:start;padding:6px 4px;border-bottom:1px solid var(--line)}
+td{padding:6px 4px;vertical-align:top}
+td input,td select{min-height:42px;padding:8px 10px}
+.del{background:none;border:1px solid var(--line);color:var(--mute);border-radius:10px;width:42px;height:42px;cursor:pointer;font-size:18px}
+.btn{font:inherit;font-weight:700;border-radius:12px;padding:12px 22px;min-height:48px;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold-d)}
+.btn.main{background:#0b0b0b;color:#e0bd6a;border-color:#0b0b0b}
+:root[data-theme=dark] .btn.main{border-color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.main{border-color:var(--gold)}}
+.add{margin-top:10px}
+.bar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.bar small{color:var(--mute)}
+.err{color:#c0392b;font-size:14px;margin-top:8px;display:none}
+.err.on{display:block}
+#done{display:none}
+#done.on{display:block}
+#done pre{white-space:pre-wrap;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:16px;font:14px/1.7 "IBM Plex Sans Arabic",sans-serif;max-height:420px;overflow:auto}
+.id{font-weight:700;color:var(--gold-d);direction:ltr;unicode-bidi:isolate}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 16px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.cr thead{display:none}.cr tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 46px;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.cr td:first-child{grid-column:1/-1}.cr td{padding:0}}
+@media(prefers-reduced-motion:no-preference){section{animation:up .5s ease both}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<header>
+  <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAFoAWcDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD4yooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKMUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAD4kLyKijLMcAepr7Kh/Zw8A3fh2ySeLUbPUvssfnzwXJIaXaNx2sCOueBivk7wIlq/jTRBfSxxWv9oQGZ5CAqp5g3Ek9Biv0atri3u4FuLSeGeB+UkicMjD1BHBr5viHGV8P7P2Ta3uelgKUKl+Y+DPjf8ADaf4beI4NPfUor+2u4jNbSBdj7QcEOvY59DzXnle3/tk6mt78WEskYEafp8UTAdmYs5/RhXiFe1gak6mGhOpu1qcVeMY1Go7BRRRXUZBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAKCc1veF/GHifwvOJ/D+uXuntnJWGUhG+q/dP4isCilKKkrSV0NNp3RpeJdb1LxFrl3rWr3H2i+u38yaTaBuOMdBwOnas2lAr0j4U/CPxF45/08Rtp+jI2HvZU4f1EY/iPv0H6VFSrToQ5puyRUYyqSstWed21vNcSrFBE8sjHCogyzH2A61qa14X8RaLaw3Wr6JqFhBP8A6qS4gZFf2BI6+1fVvhvwTo3gpQuk2QEoGHuJAGlf6t2+gwK1vG1lF4t+H+s6HMgkdrSSaDPVZY0LqR75GPxrxnncXUjGMfdb3OxYJ8rbep8R0UpBHWkr3TgCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigApyDLAetNruvgV4Si8Z/E3StFuwTZ7zPdAd4oxuI/HgfjUVKkaUHOWy1KjFykoo9G/Z3+B//AAk0cHijxZC8ejA7ra0OVa856n0j/VvpX1rb21tbWcdnbQRwW8SBI4o1CqijoAB0FOhiihiSGCNI4o1CIiDCqBwAB6AV5D8ZfjtofgvztK0VYtY1wZVlVv3Fsf8AbYdT/sj8SK/Pq9bFZviOWC06Loj3oQpYSF2dh46fSNF02TUtXv7axtV/5aTuFBPoO5PsOa5T4Qa/oPjHWNTfRLia4gsoikrPCyKTICBjPXgNXyH4y8W+IvGWrNqPiDUpr2U5CK3CRD+6ijhR9K+w/wBn/wAKHwD8IjcahGIr+7ifULzI5QbMoh+ij8ya9LFZdHAYZc8rzk0kYU8Q61R2WiPiPUYxFe3EY6JKyj8CarVPeSGW4klIwZHLn8TmoK+yPHe4UUUUCCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAAda9p/Y5uIofjGkchAafT540z/ewG/kprxau7+AWqDSPjB4au2bahvVhc+0gKH/ANCrlxtN1MNUiuqZrQly1IvzPev2qPi1e+H3/wCEL8OXDW99LEG1C6Q4eJGHEansxHJPUAjHWvk13Z2JYkk8k+tdr8dpbiX4xeKjcklxqUqjP90HC/oBWh8DvhdqXxE18L89to1q4+3XeOg67E9XI/Lqa58FSoYDCKT0VrtmtaU8RVsjqv2Wfhe/ijX18Uaxb/8AEk06UNGjji5nHIX3VeCfwHrX0J+0b4gTw78IdbmEmy4vYvsMAzyWk4P5LuP4V2+h6Vp+iaRa6TpVqlrZWsYjhiQcKo/me5Pc18mftg+OE1zxdB4WsJw9lo2fPKnIe5YfN/3yMD6lq+bo1Z5tmEZPSMdfkv8ANnfOKwuHa6s8GOKSlNJX2x4wUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAoq1Lp95Fp8GoS20qWs7skUpUhXZcbgD3xkZ+tdD8K/Bt9478Z2fh+zJQSHfcTYyIYV+8/wDQe5FfRf7WHhTStI+DGiw6XbJbwaNepDAoHOx1YNk9ySASfWuGvj6dHEQoPeX4G9OhKdOU+iPkg1Z0u6ex1C3vIyQ8EqSqfQqQR/KokjaSRURSWY4AHc17z8Gf2e9U1+SDWPGKTaXpXDpa/duLge4/5ZqfU8+g71tisTSw1NzquyJpUp1JWijT174X3vxS+Mt1rlrG9n4evIoLq6vMd2QAonq5x+Gcn3+l/C2gaT4Y0K20TRLNLSytlwiL1J7sx7se5q1plhZ6Vp0Gn6fbpb2tugjijQcKoGBXnnxr+L2ifDywe1iaLUNekX9zZq3EWejykdB7dT+tfCVsTiMzlGhTXurZfqz2406eGTm9yP8AaE+J9t4A8MtbWUyPr98hW0iByYVPBmYeg7ep+hr4buppZ55JpZGkkkYs7sclieST71f8V6/qvibXLnWdavHu724fc8jfoAOwA4AHSsqvssty+GBpci3e7PIxOIdad+gUUUV6JzBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFKvWkpR1oA+vP2LPDcNn4K1DxPJGPtOo3JgjYjpDH2H1Yn/AL5FenfFrwPH8QfDEWgT6lJp8Au0uJXjiDswUH5Rk4HXrzXLfsl3Udx8EtMjjI3W9zcROB2PmFv5MK4T9on44a9oHi+Twz4PuY7RrEbb24aFZGeUgHaoYEAKCOfU+1fDTpYnFZpP2TtKL3fSx7ilTpYZc2zPVvAHwi8DeCWW703Shc3yc/br0iWRfccbV/ACpPGvxb8A+ExIuo+ILee6T/l1sz58pPoQvA/EivibxN4+8ZeI2P8AbXiXU7tD1jacrH/3wuF/SuZLE9816seH5Vpc+LquTOV49QVqUbH1lpvxwvPiJqOs+FPD9s+hXFxpszaRdebune4T5gp/hXcoYDGT718qahPc3F1LNdySyXDsTK8jFmZs8kk8k5qfw/qt3oms2esWEpiu7OZZoXHZlORVjxnqlprfijUdXsrL7DBeTtOtvu3CMtywB9Mk49q9nC4OnhW1SVk/zOSrWlVXvPUx6KKK6zAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKUdaSigD6g/Yj8Sps1vwjPJgkrfWwJ69EkA/8cP51q/tD/Ay68R6rceLvCW2TUZ8NeWDsF85gMb4yeA2AMg9e1fNvw28U3ng3xnp3iKzyz2suXjzjzYzw6H6gmv0H8N61p3iLQrPW9JuFns7yMSRMOo9QfQg8EetfI5u62X4tYqltLfsetheTEUvZz6H5yazpOpaPfSWGq2NxY3UZw8U8ZRh+BqiRiv0i8U+GfD/iiyNn4g0i01GHGF86PLL7q3VT9DXzd8Yf2cZbC1n1nwNNNdwRgvJpsxzKo7+W38X0PPua9DBcQUMQ1Cp7svw+8wrYCdNXjqj5top80bxyNHIpV1OGUjBB9DTK944BRXWN4Xtl+FEXjL7VL9ofWW04wbRs2iLfuz1zniuTFelyf8mywf8AY2N/6SisqsnHlt1ZcEne/Y80NanhWxs9T1+x06+nmt4bq4SEyxIGKbmABwSMjn1rLNavg4/8Vbo//X/B/wCjFq5tqLaJjujrfiH4Q8JeDfF194au9b1u5ubJlWWWKwjCElQ3GZcng+1UbDwQniCGQ+EdYi1a6jUudPmiNvdsoGSUQkrJgdlYn2rY/ad4+Ofib/rrH/6KSvP9G1K80nVbbU7CZ4Lq1lWaGRTgqynINY0XOdGMr6tI0nyqbVtCtNE8MjRyKUdSQykYII7Gus8B+B7/AMV6L4k1K13BNE0/7W2BnzGz9z/vkOf+A12H7UOk2cPi3SfEllCkCeItLhv5Y1GFEpHzkD34P1zWp8Ftbh8JeMvCfhy6IFvrEL/2qjdGN0oWFW/3VCH/AIGazliZSw6q01rv92/+RUaSVTllseHKuG56V3fi3wTp2i/DXw54ug1S4uH1xpFW2aAL5PlnDZbcc89OBWD4/wBBl8M+NdX0GUEGxu5Ilz3UH5T+KkH8a9B+Jf8Aybr8NP8Arre/+h1dSq703F6Sf4WbFGCtK/T/ADPHzSUGiukxCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAVTg9a9P8Agf8AF3Vfh3fNbSI9/odw+64tC2Ch/vxk9G9uh7+teX0oOBWVajTrwdOorplwnKEuaJ+iXgXx74T8a2iz+H9XguJMZe2c7J4z6Mh5/EZHvXRXZP2du3FfmjbXU9tOk9tNJBKh3JJGxVlPqCORXsvw7/aH8WaEiWHiHPiCw4XdMdtwg9pP4v8AgWfrXyeM4Zkvew8r+T/zPUo5inpURsftPeA4Elk8X6VbrGS+NQRBgHPAlx654P4H1r58Nfa3hrxB4W+JS/Y7C6WeC8jeG5tpBtljV1IO5fx6jI4618ceIdOm0jW77SrjiazuHgfjurEf0r28prVHB0aq96P5HJi6cb88dmUBXpcn/JssH/Y2N/6SivNBXpcn/JssH/Y2N/6SivQr/Z9Uc9Pr6HmhrV8G/wDI26P/ANf8H/oxayjWh4c1FNI1m01NrSO6a1mWZI5GIRmUgjOCDjIrWaumiI7neftO/wDJc/Ep/wCm0f8A6KSuC0HSb3WtYtNK06B57q7lWGJFGSzMcV1njDx/ZeLNeudc1nwfpb390QZpIbm4jDEAAcCTHQCs+HxrdadbSw+HdOstCaZCkk9qGa4KngqJXZmUHvtxmsaMZwoxhbVJI0m4ym3fQ9H+Ms2neKPixofhK0uVk0zw/Yx2N1cIcrtiUvOwPsFI+orhtU+Iuo3Ouy6lDpOgI3nb4S+lxM6Kp+QbiMkgADPtWX4X8UjQ7HVbddKtbuXUrV7R7iZn3xRt97ZggAnA5OfSubYjzM9s0qWHUIqDWi/phOo27rqeyftMwRatdeGfH9pGBD4j0uN5io4E8YCuPrggfhUXxL/5N2+Gn/XW9/8AQ65PUPHtxffDfT/A9xplqbPT5mntrjL+cjsSW53Ywdx4xTPEnjufW/Aui+EZNLtIbTRmdrWaMv5hL8tuycHJ9hWFPD1IqnF7Rb+6zt+ZcqkXzPuvxONNFKaSu85wooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigApc0lKBmgD1/9kWyku/jPYzLuCWtrPM+PTZtGfxYViftI2a2fxs8SxooCvcrNgf7aKx/UmvYv2IvDbw2Gt+K50x5zLY2xI6hfmcj8do/A15J+07Os/wAcfERXnZJFGfqsSCvFo1/aZpUitoxS/E7Zw5cNFvqzzSvS5P8Ak2WD/sbG/wDSUV5pXpcn/JssH/Y2N/6SivUr/Z9Uc1Pr6HmhrQ8P6VPq999mheOJFRpZppThIo1GWdj6D25JwByazzW/4LuLUSajpt1cJarqVmbZJ3+7G+9HUtjopKBSe2c9q2k2tURHfUsRaBpOoGW20PWZrq+RGZYJ7TyRPtGSIzubLYBIDAZ7c8VjW+lalcQPPBYXU0Ua7ndImZVX1JA4HFdP4c0W58P65b65rEsFtaWMouFxcxu1wynKpGFJ3bjgZ6AZJNSf21Ol/wCDViv/AC47WOMsEkwsZa5kLbvwIzntjtUKT6alWuYlvotodJsr+4u5kF19qAWODeVaJVK9xwxbk9uvNZ40rUXt5LqOxuWt4+XlETFVB6EnGBXbRT2kVnAkc8CIh1lVAccBolCD8eg9aig1iT/hMPDCNfgWkNnaQOPMwiqYwJFbtzkg5o52HKjjbXStSureW4tbG5nhi/1kkcTMqfUgYFTaDo1/rOpR2FhC0s0gJAAJwAMknAOK73TJ4ZdM8PTabY+aLGECWRdWFutvMHYuzrjjOQd3ORx2xXPeHbyI/ElbmCeG3hmupQrRsUjAbdgAnGFyR1/GhTdmHLY59NI1SWZ4Y9NvGkQEsghYsoAycjGRgEGmtpeoJaJeyWVwlrIcJM0ZCN9Gxg10d7dahp/goaVPctHcNqrvcx+blyBFGFLEHJHJ9sj2ro72OG003xAlxdPc+bpvlwXlxfIVuirRlfKiXgAAHGScYxwTiiU2gUUzgLnSJZNSa10mK7vk+UKfsxVySuSNozjv9QM0xNOCQXovDcW93BgJD5BOTuAIc5GzA9Qcniuv8T6p5ema9HaXq/6Te2IPlycuq2756dQDjPvio9RvorjSLuSW5jkuJtHsVclwWd1mUEH1IVRn2FCkw5TkJ9J1KC1F3NYXMduW2iVomCZ9M4xmiPSNTks1vE0+6a2ZtqzCJthPoDjFdlqesPeeMvFxmvhLbTwXSJmT5HAOYwvbggYxW1oYup/iRYaxZ6rbx6PIUSEfaFwkWzAg8rOdw6Yxj+LPek5tbgo32PJTxRTn60mK0IEopcGkoAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiilxQA6ON3OEUsfQDNNIr0X4cgeH/AviXxm4C3Dxf2PphPXzphmVx/uxA/8AfQrk7Dw3rOo6BqOvWVk8+n6c0aXcqc+VvztJHXHy9e3FQqibfloVy6IxaKUjmup+H/gPxN451T7D4e05rjZjzpmO2KEHuzdB9Op7CnOUYRcpOyFGLk7I5bFBGK9K8YeG/Afgl30671e58Ua7HxNFYMIbK3burSEFnI9Fx9RXnV5Iks7PHEsSE8IpJA/Mk0oTU1dbDlFxdmQ1p+GNIvte16z0fTITNd3cyxRIB1JPU+w6k+lZyqSa+uf2Tvhg2h6aPG2tW5TUL2PFjE45hhPVyOzP29B9a5sfjI4Oi6kt+nmzXD0XVmkj2TwL4dsvB/g/TvD1oR5FjCFeTGN7dXc/U5NfAXxJ1Ya74913WFbKXd/LIh/2dx2/pivt748+KV8J/C7WNQWQJdTxfZLXnkySDbkfQZb8K+AWJJ5rxOG6c5qpiJ7yf/DnZmMkuWmuggr0uT/k2WD/ALGxv/SUV5oK9EkvbL/hneDTPtcH27/hJmnNv5g8zy/s4G/b1254zX0NZN8tu6OCn19Dzs1p+GdMGq6l9nafyI0iknkcJvYIiFm2rkZbA4GRWYa6f4dbU1We7iMTahbQmXT4pZAiSzZUAEkgHClm2k/MRjnODrJkLcoeI9MTTZrU21ybi3u7dbiFmj2OFJIwy5ODlT3IIwe9VLPTtSvIZJrWyup4ovvvFCzBe/JA4rsPHsFtcacmpuYF1qSUNqNuJwfs67dqKgBxtOCSo+58o4FR+Vql/pOgy+H7uOKKzg2yhblYjbziRi0j5IxkFTu9BjtikpOyKcdTlLHTtSvRIbKzubkIAX8mJn2j3wOKbaWF/eShLS0uLh8kYjiZjn6AV2V7DqOo6Tp8OhahFMbWWY3flTiHMxkJE+CV+UpsAbttI4p/ivWFbSNWi0++iYz6nA05ibHnstuQ7juVMm456HIpKTbsHKcZBp+pXN1JawWV1LcRZ3xJEzOuOuRjIqs0csa7zG6LuK7iuBkdR9eRXo0d1NfSThFTURcWdg9wkV6ILnzFixvVjw2CTuBB5IOOMin4g059U0+4stO1CPUZrbVZpZpJZkV2WSOMCQknDAMjAsOMjPQimphy9jntL0K6vtLmliWU3S3sFrHAIzlvNWRt3rxs9O9QXeg6zbavNpTafdNdxMymNIWLNtJBYDGSOOtdlrN1bW9xqRg1CCTbqumukkUn30SCQMy9yB/WiSwvH1TxC889zcebdhktLe9jjM8TO7LIXOf3YwOB/eB4HNLne5XKjgorG/muWtYrS4kmVtpjWJiwb0IxnPB/Kr2neHdavpb2KCxuTNZxGWeMwtuUDHGMdTngGux8YaokEOvmxvYAbqDTEYwz7y+2I7xuPLYI5Pf8ar2F5cXscEEN4Gvbjw68GPOCs8izNtUnP3tgGAe2KXO7XSFyo4JYZvPaIROXUncu05GOuR7V2GmXet/2tpmmX1gljc3jR2cd9LZbbgRMQmQTjJCnGcZxxmoPhp9oh8X3A+0x2twlleATSHKo/kPgk/Xv261s+HRd6WllDr9xGHl1q0mtkedXKbXPmS5BO1SCBk/e4POKcpdLBFHDtpd7K1y9pZ3M8FuxWSRIiypjuSBgVbi8Maw9jY362Nw9veymOJlhY8gqOeOhLDHrzXc+EUigvNFvZrt5rVL55ZGN8sNvZjzcEMo+Z2YAHtkEDmsS5a6k0TTpLS4/0ey1S4EwWcARgvGUOM9MA4x6Glzu9kHKt2ZXiPw5LZ69Jo+nWmp3E8JZZFktSrNtJBdVGTsOOCaxFsLxrprVbS4NwrbWiEbbwc4wR1zmu61GS51WLxBZ6Xdq97JrDzOnnhWuLfLbApJ+YKxJ2j+8DjipbnU5rHTbyP7fGdWTQ0trmZJQzF/tSkIHB5ZYtqkg9AR2p8zQcqZw8ei6rJLJFHpt48kWfMRYGJTHXIxxUUmnX0dmt69ncLascLMYiI2PoGxiuiudWvIfDHh+G3vmR4bm4mdUkwyvvXDHHOcDjPvWhqerPdeJvGAlvEa2mt7hY1DgRtiRSgUDjjHGKfM77E2RwNFBoqiQooooAKKKKACiiigAooooAKKKKACnxruOByT0plSW00lvPHPExWSNg6MOxHINAHsGv+HJr+88OfCvT7hIrzTdMmvLhMf6/UJIzMYv97aEjH0NeleAfDnh7wt4d0nxZ4j1Y+D4dR0x7LV9Du4/k1DYChcK3zBmGG6E5PGM18yjX9X/AOEiHiE6hcHVBcfaftRf94Zc53Z9c1q+PvHfibxzfw3niTUDdSQR+XCoRUVB3wqgDJ7mvPq4SrU5YKVo9e/9fkdMK0Y3dtegeBvC0/jPx5aeHdILKt3OwEjDPlRDJLn6Lz9a98+PnirT/hd4QtPhl4GxZ3M0Ae9uEP71YzxksOfMfByey9OorJ/Yi0y3bWvEevzqP9DtUhRz/DvJZj+SCvEfiJ4hn8U+NdX12diWu7p3TJ+6mcIPwUAVjJPFY1wl8NNJ27t/5Fp+yo8y3l+Rgu24k5600DNJXbfB7wHf/EDxdb6PbborVf3l7cbciGIHk/7x6AetenUqxpQc5uyRyxi5OyO5/Zh+FZ8X62PEWt25Og2EoKow4u5RyE91HVvwHrX2WFxgKAB0AHQVQ8PaRp2gaLaaNpVstvZWkQjhjXsB3J7k9Se5NeXftOfE0eC/DH9iaXOF13VIyFKnm3hPDSexPRfxPavgMTXq5vi1CG3TyXc96nCGFpXZ4n+1h8QYvFXi9NA0yfzNL0ZmQsp+Wa4PDt7gY2j8fWvEjUwjlnlxHG8jt0ABYmul0P4c+OtbwdN8KavMp6ObZkT/AL6bAr7qjSpYSjGmnZI8Scp1ZuRydKDXReOPBXiTwVewWXiTTXsZriLzYgXVwy5xwVJHXqK5w1vGUZq8XdGbTi7MU0A0lFMQ7dRuptFFwHFqM/Wm0UAOzxjNBbPrTaKLgO3HOcmjNNoouA4nPXNJk0lFAFrTr64sZJJLdgrSRPCxIz8rqVYfkTVfPoabRQA7dznNGfrTaKAFzS7vrTaKAFz70ZpKKdwA0UUUgCiiigAooooAKKKKACiiigAooooAKKKKAHKOQT0rS8S6VJomszaZPnzoVQyA9mZFYj8M4qtpEaS6rZxSfcedFb6FgDXoX7Teltpfxn11Nu2O4aO4i46q0a/1BH4Vm6qVVU+6b+6xajeDkegfsjXBHgv4h20WPPFiJEHf/VSj+eK+czXuv7GGoxQ/EXUdHnP7rU9NkTbnqUIbH/fO6vKviH4en8LeNdW0G4UhrO5dFyPvJnKN+KkGuLD2jjKsers/wsbVNaMH2ujCt43lmSKNC7uwVVAyST0Ar70+AngGHwD4FgtJYh/a14Bcag/feRxH9FBx9cmvmn9k7wkniP4nRahdxB7LRo/tbgjIaXOIwf8AgXzf8Br7Q1O+tNNsLjUL64jt7W3jMs0rnCooGSTXh8R4yTlHCw66v9EduXUUk6kjF+I3i/S/A/hS61/VHBWIbYIQcNPKfuov1/QZNfAXjbxJqfivxLea9q03m3d1IWOOiL2RR2AGABXXfHj4mXfxE8UtJEZItGtCY7C3bjjvIw/vNj8BgV50qM3yjknoPWvUyXLFgqXNNe+9/LyOXGYj2srR2R9JfsOT2bX/AIktJbeFrvyoZo5WQFwgZgwB7DJWvqQknqelfIP7HemeIrP4lteHSb5NMmsJYp7h4GWMdGX5iME5A496+gPGHxh+HvhW/n07VddDX1u22W3t4XlZG9DgYB/Gvns8w1StjmqS5rpPTWx34KpGFC8tDzP9uDSvN8OeHtaVcm3upLZz6B13D9UNfKDdTX0J+0F8bvDPjnwa3hvRdL1DcbmOYXVyFQLtz91QScnOOcV89nk19Nk1KrRwkadVWauedjJxnVbixKKKK9Q5QooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAkgZklR0OGVgQfevpr9ojw8vjz4Y+HvihoqedLDYot+qDLeX3P/AAB9wPsfavmIHkV7/wDsufFOx0Ey+CfFEsa6NeuTbzTcpDI3DI+eiN+h+przswhUio16Su4dO6e504dxd4S2f5nlPwr8QHwp8QtE14krHa3Smb3ib5X/APHSa+lv2qPhk/irSY/Gfh2H7RqFpABcRxjJubfGVZfVlB/EH2rwb9oXwfp/gn4kXOm6TKjWFxEl3bxg5MSvn5D7Ag49iK+kv2VfHa+KPAUeiXc4Oq6IqwsCfmkg/wCWb/h90/QetcGaVJwVPH0em/ozfDRTcqEzz79n7UF8D/AzxP4y8lJLhpm8tXBw5jAVAfbe5zXnvxT+NviHx34dttGntYNOt1bfdLbO2Lhh93OeQo64yea94/aPs7LSvhd4itNPtIbWKXZMyRLtUu8qlmwO5PNfGRPNXlkaOMlLFuOt9PLRE4lzpWpJ6WFzl8mvuf8AZu0rw5J8JfD+p2Wjael08DLcT+QpkeRXYMSxGe1fC69a+uv2QPFekwfDO80rU9VsrOSwvncLcXCxny3AORuI4yGquIIVJ4S8L6NbCwEoqrZnv55AHYdK+Ev2mtLOlfGjXkAwl06XS/8AbRAT/wCPZr6v1r4yfDPSdwuPFtjM69Utd05/8cBFfKv7SXjbQPHXjiHVfD6XPkRWa27yzpsMrBmOQvYYOOa8nh2hiKVeUpwaTW7OvMJ05U0k9Ty7NJRRX2J44UUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABTgwB6U2igCa5uZrmQSTyvK4UKGdiTgDAHPYDiui+GnjHUvA3i201/TDuaJts0ROFmjP3kP1H5HBrl6XNTOEZxcZLRjjJxd0fX3x91/TPFfwPl8TaLOJrO8ijQ/3o3Eikow7MORivkE9a2NP8SarY6BqGgw3B/s7UNhngblSykFXHo3GM+hxWNXJgMGsHTdOLur3RtXre1akFOzTaK7TAduptFFFwCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP//Z" alt="ضي Dai — Online training &amp; consultant platform">
+  <h1>طلب عرض سعر لبرامج تدريب المؤسسات</h1>
+  <p>املأ البيانات دي وفريق ضي هيجهز لكم عرض سعر مفصل مناسب لاحتياجكم خلال يومين عمل.</p>
+  <p class="en">B2B Training Quotation Request — Dai Online Training &amp; Consultant Platform</p>
+</header>
+
+<main>
+<form id="f" novalidate>
+
+<section>
+  <h2><b>1</b>بيانات المؤسسة <span class="en">Organization</span></h2>
+  <p class="sub">اسم الجهة وطبيعتها بيساعدونا نختار المحتوى والمدرب المناسب.</p>
+  <div class="q"><label for="org">اسم المؤسسة / الهيئة <span class="req">*</span><span class="en">Organization name</span></label><input type="text" id="org" name="اسم المؤسسة" required></div>
+  <div class="q"><span class="lab">نوع الجهة <span class="req">*</span><span class="en">Type</span></span>
+    <div class="opts" data-name="نوع الجهة" data-type="radio" data-req="1" data-opts="جهة حكومية / وزارة|شركة خاصة|جامعة / معهد|مستشفى / جهة صحية|جمعية أهلية / مؤسسة خيرية|نادي / اتحاد رياضي|شركة ناشئة|أخرى"></div></div>
+  <div class="row">
+    <div class="q"><label for="sector">القطاع / مجال النشاط<span class="en">Sector</span></label><input type="text" id="sector" name="القطاع"></div>
+    <div class="q"><label for="size">عدد الموظفين تقريبًا<span class="en">Employees</span></label>
+      <select id="size" name="عدد الموظفين"><option value="">اختر</option><option>أقل من 20</option><option>20 – 100</option><option>100 – 500</option><option>500 – 1000</option><option>أكثر من 1000</option></select></div>
+  </div>
+  <div class="row">
+    <div class="q"><label for="city">المحافظة / المدينة<span class="en">City</span></label><input type="text" id="city" name="المحافظة"></div>
+    <div class="q"><label for="web">الموقع الإلكتروني أو صفحة السوشيال<span class="en">Website</span></label><input type="url" id="web" name="الموقع الإلكتروني" dir="ltr" placeholder="https://"></div>
+  </div>
+  <div class="q"><label for="addr">العنوان التفصيلي (لو التدريب حضوري)<span class="en">Address</span></label><input type="text" id="addr" name="العنوان"></div>
+</section>
+
+<section>
+  <h2><b>2</b>مسؤول التواصل <span class="en">Contact person</span></h2>
+  <p class="sub">الشخص اللي هنبعتله عرض السعر ونتابع معاه.</p>
+  <div class="row">
+    <div class="q"><label for="cname">الاسم <span class="req">*</span><span class="en">Name</span></label><input type="text" id="cname" name="اسم المسؤول" required></div>
+    <div class="q"><label for="ctitle">المسمى الوظيفي<span class="en">Job title</span></label><input type="text" id="ctitle" name="المسمى الوظيفي" placeholder="مثال: مدير الموارد البشرية"></div>
+  </div>
+  <div class="row">
+    <div class="q"><label for="phone">موبايل / واتساب <span class="req">*</span><span class="en">Mobile</span></label><input type="tel" id="phone" name="الموبايل" dir="ltr" required></div>
+    <div class="q"><label for="email">البريد الإلكتروني <span class="req">*</span><span class="en">Email</span></label><input type="email" id="email" name="البريد الإلكتروني" dir="ltr" required></div>
+  </div>
+  <div class="q"><span class="lab">طريقة التواصل المفضلة<span class="en">Preferred contact</span></span>
+    <div class="opts" data-name="طريقة التواصل المفضلة" data-type="radio" data-opts="واتساب|مكالمة|إيميل|اجتماع أونلاين"></div></div>
+</section>
+
+<section>
+  <h2><b>3</b>الكورسات المطلوبة وعدد المتدربين <span class="en">Courses &amp; trainees</span></h2>
+  <p class="sub">اختار الكورسات، وبعدين حدد عدد المتدربين لكل كورس في الجدول.</p>
+  <div class="q"><span class="lab">الكورسات المطلوبة <span class="req">*</span><span class="en">Courses</span></span>
+    <div class="opts" id="courses" data-name="الكورسات المطلوبة" data-type="checkbox" data-req="1" data-opts="الذكاء الاصطناعي للأعمال (ChatGPT, Gemini, Claude)|هندسة الأوامر Prompt Engineering|الذكاء الاصطناعي في البحث العلمي|الأتمتة وبناء AI Agents|التحول الرقمي|تحليل البيانات و Excel|التسويق الرقمي|القيادة والإدارة|المهارات الناعمة والتواصل|خدمة العملاء|الأمن السيبراني وحماية البيانات|إدارة المشروعات|برنامج مصمم خصيصًا (Customized)|أخرى"></div></div>
+  <div class="q"><span class="lab">توزيع المتدربين على الكورسات <span class="req">*</span><span class="en">Trainees per course</span></span>
+    <table class="cr"><thead><tr><th>الكورس</th><th>عدد المتدربين</th><th>مستوى المتدربين</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+    <button type="button" class="btn add" id="addRow">+ إضافة كورس للجدول</button>
+    <div class="err" id="rowsErr">اكتب كورس واحد على الأقل وعدد المتدربين له.</div></div>
+  <div class="row">
+    <div class="q"><label for="total">إجمالي عدد المتدربين<span class="en">Total</span></label><input type="number" id="total" name="إجمالي المتدربين" min="1" readonly></div>
+    <div class="q"><label for="groups">عدد المجموعات المقترح<span class="en">Groups</span></label><input type="number" id="groups" name="عدد المجموعات" min="1"></div>
+  </div>
+  <div class="q"><span class="lab">الفئة الوظيفية للمتدربين<span class="en">Audience</span></span>
+    <div class="opts" data-name="الفئة الوظيفية" data-type="checkbox" data-opts="إدارة عليا|إدارة وسطى|موظفين تنفيذيين|حديثي التعيين|أطباء / تمريض|باحثين / أكاديميين|رياضيين / مدربين|طلاب / شباب"></div></div>
+  <div class="q"><label for="goal">الهدف من التدريب والنتيجة المتوقعة <span class="req">*</span><span class="en">Goal</span></label><textarea id="goal" name="الهدف من التدريب" required placeholder="مثال: رفع كفاءة فريق الموارد البشرية في استخدام أدوات الذكاء الاصطناعي"></textarea></div>
+</section>
+
+<section>
+  <h2><b>4</b>المواعيد وطريقة التنفيذ <span class="en">Schedule &amp; delivery</span></h2>
+  <div class="q"><span class="lab">طريقة التنفيذ <span class="req">*</span><span class="en">Delivery</span></span>
+    <div class="opts" data-name="طريقة التنفيذ" data-type="radio" data-req="1" data-opts="أونلاين مباشر (Live)|حضوري في مقر المؤسسة|حضوري في مكان يوفره ضي|هجين (Hybrid)|كورسات مسجلة على المنصة"></div></div>
+  <div class="row">
+    <div class="q"><label for="start">تاريخ البدء المفضل <span class="req">*</span><span class="en">Start date</span></label><input type="date" id="start" name="تاريخ البدء" required></div>
+    <div class="q"><label for="deadline">آخر موعد لإنهاء البرنامج<span class="en">End by</span></label><input type="date" id="deadline" name="آخر موعد للانتهاء"></div>
+  </div>
+  <div class="q"><span class="lab">الأيام المناسبة<span class="en">Days</span></span>
+    <div class="opts" data-name="الأيام المناسبة" data-type="checkbox" data-opts="السبت|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة"></div></div>
+  <div class="q"><span class="lab">الفترة المناسبة<span class="en">Time of day</span></span>
+    <div class="opts" data-name="الفترة المناسبة" data-type="checkbox" data-opts="صباحًا (9 – 12)|ظهرًا (12 – 3)|عصرًا (3 – 6)|مساءً (6 – 9)"></div></div>
+  <div class="row">
+    <div class="q"><label for="hours">مدة البرنامج المتوقعة<span class="en">Duration</span></label>
+      <select id="hours" name="مدة البرنامج"><option value="">اختر</option><option>ورشة يوم واحد</option><option>2 – 3 أيام</option><option>أسبوع</option><option>2 – 4 أسابيع</option><option>أكثر من شهر</option><option>محتاجين اقتراح منكم</option></select></div>
+    <div class="q"><label for="sess">مدة الجلسة الواحدة<span class="en">Session length</span></label>
+      <select id="sess" name="مدة الجلسة"><option value="">اختر</option><option>ساعتين</option><option>3 ساعات</option><option>4 ساعات</option><option>يوم كامل (6 ساعات)</option></select></div>
+  </div>
+</section>
+
+<section>
+  <h2><b>5</b>الميزانية والأسعار <span class="en">Budget</span></h2>
+  <p class="sub">بيساعدنا نقدم عرض مناسب لميزانيتكم من غير ما نضيع وقتكم.</p>
+  <div class="q"><span class="lab">متوسط السعر المناسب للمتدرب الواحد في الكورس <span class="req">*</span><span class="en">Price per trainee (EGP)</span></span>
+    <div class="opts" data-name="متوسط السعر للمتدرب" data-type="radio" data-req="1" data-opts="أقل من 1,000 ج.م|1,000 – 2,500 ج.م|2,500 – 5,000 ج.م|5,000 – 10,000 ج.م|أكثر من 10,000 ج.م|نفضّل سعر إجمالي للبرنامج"></div></div>
+  <div class="row">
+    <div class="q"><label for="budget">الميزانية الإجمالية المتاحة (لو محددة)<span class="en">Total budget</span></label><input type="text" id="budget" name="الميزانية الإجمالية" placeholder="مثال: 150,000 ج.م"></div>
+    <div class="q"><label for="pay">طريقة الدفع المفضلة<span class="en">Payment</span></label>
+      <select id="pay" name="طريقة الدفع"><option value="">اختر</option><option>دفعة واحدة مقدمًا</option><option>50% مقدم و50% بعد التنفيذ</option><option>على دفعات حسب المراحل</option><option>بعد التنفيذ بفاتورة</option></select></div>
+  </div>
+  <div class="q"><span class="lab">محتاجين فاتورة ضريبية؟<span class="en">Tax invoice</span></span>
+    <div class="opts" data-name="فاتورة ضريبية" data-type="radio" data-opts="نعم|لا"></div></div>
+  <div class="q"><label for="tax">رقم التسجيل الضريبي للمؤسسة (لو مطلوب فاتورة)<span class="en">Tax ID</span></label><input type="text" id="tax" name="رقم التسجيل الضريبي" dir="ltr"></div>
+</section>
+
+<section>
+  <h2><b>6</b>خدمات إضافية <span class="en">Add-ons</span></h2>
+  <div class="q"><span class="lab">اختار اللي محتاجينه<span class="en">Select all that apply</span></span>
+    <div class="opts" data-name="خدمات إضافية" data-type="checkbox" data-opts="اختبار تحديد مستوى قبل البرنامج (Pre-assessment)|تقييم بعد البرنامج لقياس التطور|تقرير أداء للمتدربين للإدارة|شهادات حضور من ضي|شهادات معتمدة|مادة تدريبية مطبوعة / PDF|تسجيلات الجلسات|متابعة واستشارات بعد التدريب|تخصيص المحتوى على شغل المؤسسة"></div></div>
+  <div class="q"><span class="lab">مستوى الخبرة الحالي للمتدربين في الموضوع<span class="en">Current level</span></span>
+    <div class="opts" data-name="مستوى الخبرة الحالي" data-type="radio" data-opts="مبتدئين تمامًا|معرفة أساسية|مستخدمين بانتظام|خبرة متقدمة|مستويات مختلطة"></div></div>
+  <div class="q"><span class="lab">اتعاملتوا مع برامج تدريب خارجية قبل كده؟<span class="en">Previous training</span></span>
+    <div class="opts" data-name="تدريب خارجي سابق" data-type="radio" data-opts="نعم|لا"></div></div>
+  <div class="q"><span class="lab">عرفتوا ضي إزاي؟<span class="en">How did you hear about us</span></span>
+    <div class="opts" data-name="عرفتوا ضي إزاي" data-type="radio" data-opts="ترشيح من جهة أو زميل|السوشيال ميديا|معرفة سابقة بالمدرب أو فريق ضي|فعالية أو مؤتمر|بحث على الإنترنت|أخرى"></div></div>
+  <div class="q"><label for="notes">ملاحظات أو متطلبات خاصة<span class="en">Notes</span></label><textarea id="notes" name="ملاحظات"></textarea></div>
+</section>
+
+<section>
+  <div class="bar"><small>الحقول المعلّمة بـ <span class="req">*</span> مطلوبة</small><button type="submit" class="btn main">إرسال طلب عرض السعر</button></div>
+  <div class="err" id="formErr">في حقول مطلوبة لسه ناقصة — راجع الأجزاء المعلّمة.</div>
+</section>
+</form>
+
+<section id="done" aria-live="polite">
+  <h2><b>✓</b>تم تجهيز طلبكم</h2>
+  <p>رقم الطلب: <span class="id" id="rid"></span></p>
+  <p class="sub">انسخ الملخص وابعته لفريق ضي على الإيميل أو الواتساب، وهنرد عليكم بعرض السعر.</p>
+  <pre id="sum"></pre>
+  <div class="bar" style="justify-content:flex-start">
+    <button type="button" class="btn main" id="copy">نسخ الملخص</button>
+    <a class="btn" id="mail" href="#">فتح في الإيميل</a>
+    <button type="button" class="btn" id="edit">تعديل البيانات</button>
+  </div>
+  <p class="sub" id="copied" style="margin-top:10px"></p>
+</section>
+</main>
+<footer>ضي — منصة التدريب والاستشارات أونلاين · Novahan Consulting</footer>
+
+<script>
+{
+const CONTACT_EMAIL = "";
+document.querySelectorAll('.opts').forEach((g,gi)=>{
+  const opts=g.dataset.opts.split('|'), t=g.dataset.type, n=g.dataset.name;
+  g.innerHTML=opts.map((o,i)=>`<label><input type="${t}" name="g${gi}" value="${o.replace(/"/g,'&quot;')}">${o}</label>`).join('');
+  if(opts.includes('أخرى')){const x=document.createElement('input');x.type='text';x.className='other';x.placeholder='اكتب التفاصيل';g.after(x);
+    g.addEventListener('change',()=>{x.classList.toggle('on',!!g.querySelector('input[value="أخرى"]:checked'))});}
+});
+const rows=document.getElementById('rows'), total=document.getElementById('total');
+const levels=['مبتدئ','متوسط','متقدم','مختلط'];
+function addRow(name=''){
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input type="text" class="c" placeholder="اسم الكورس"></td><td><input type="number" class="n" min="1" placeholder="العدد"></td><td><select class="l">${levels.map(l=>`<option>${l}</option>`).join('')}</select></td><td><button type="button" class="del" aria-label="حذف">×</button></td>`;
+  tr.querySelector('.c').value=name; rows.append(tr); return tr;
+}
+function sumRows(){let s=0;rows.querySelectorAll('.n').forEach(i=>s+=+i.value||0);total.value=s||''}
+rows.addEventListener('input',sumRows);
+rows.addEventListener('click',e=>{if(e.target.classList.contains('del')){e.target.closest('tr').remove();sumRows()}});
+document.getElementById('addRow').onclick=()=>addRow().querySelector('.c').focus();
+document.getElementById('courses').addEventListener('change',e=>{
+  const v=e.target.value; if(v==='أخرى')return;
+  const ex=[...rows.querySelectorAll('.c')].find(i=>i.value===v);
+  if(e.target.checked&&!ex)addRow(v); else if(!e.target.checked&&ex){ex.closest('tr').remove();sumRows()}
+});
+addRow();
+
+const f=document.getElementById('f'), done=document.getElementById('done');
+function groupVal(g){const v=[...g.querySelectorAll('input:checked')].map(i=>i.value);const o=g.nextElementSibling;
+  if(o&&o.classList.contains('other')&&o.value.trim()){const k=v.indexOf('أخرى');if(k>-1)v[k]='أخرى: '+o.value.trim()}return v.join('، ')}
+f.addEventListener('submit',e=>{
+  e.preventDefault(); let ok=true;
+  f.querySelectorAll('[required]').forEach(i=>{const bad=!i.value.trim()||(i.type==='email'&&!i.checkValidity());i.style.borderColor=bad?'#c0392b':'';if(bad)ok=false});
+  f.querySelectorAll('.opts[data-req]').forEach(g=>{const bad=!g.querySelector('input:checked');g.style.outline=bad?'1px solid #c0392b':'';g.style.borderRadius='12px';if(bad)ok=false});
+  const cr=[...rows.querySelectorAll('tr')].map(t=>({c:t.querySelector('.c').value.trim(),n:t.querySelector('.n').value,l:t.querySelector('.l').value})).filter(r=>r.c&&+r.n>0);
+  document.getElementById('rowsErr').classList.toggle('on',!cr.length); if(!cr.length)ok=false;
+  document.getElementById('formErr').classList.toggle('on',!ok);
+  if(!ok){const first=f.querySelector('[style*="c0392b"]');first&&first.scrollIntoView({block:'center',behavior:'smooth'});return}
+  const lines=[]; let sec='';
+  f.querySelectorAll('section').forEach(s=>{
+    const h=s.querySelector('h2'); if(h){lines.push('',`— ${h.childNodes[1].textContent.trim()} —`)}
+    s.querySelectorAll('input[name],select[name],textarea[name],.opts').forEach(el=>{
+      if(el.classList.contains('opts')){const v=groupVal(el);if(v)lines.push(`${el.dataset.name}: ${v}`)}
+      else if(el.value.trim())lines.push(`${el.name}: ${el.value.trim()}`);
+    });
+    if(s.querySelector('#rows')){lines.push('الكورسات وعدد المتدربين:');cr.forEach(r=>lines.push(`  • ${r.c} — ${r.n} متدرب — مستوى ${r.l}`))}
+  });
+  const d=new Date(), id='DAI-B2B-'+d.toISOString().slice(2,10).replace(/-/g,'')+'-'+String(Math.floor(Math.random()*900)+100);
+  const text=`طلب عرض سعر — برامج تدريب المؤسسات (ضي)\nرقم الطلب: ${id}\nالتاريخ: ${d.toLocaleDateString('ar-EG')}\n`+lines.join('\n');
+  document.getElementById('rid').textContent=id;
+  document.getElementById('sum').textContent=text;
+  const org=document.getElementById('org').value.trim();
+  document.getElementById('mail').href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('طلب عرض سعر '+id+' — '+org)}&body=${encodeURIComponent(text)}`;
+  f.style.display='none'; done.classList.add('on'); done.scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('copy').onclick=async()=>{
+  const m=document.getElementById('copied');
+  try{await navigator.clipboard.writeText(document.getElementById('sum').textContent);m.textContent='تم نسخ الملخص.'}
+  catch(_){m.textContent='النسخ التلقائي مش متاح هنا — حدد النص من المربع وانسخه يدويًا.'}
+};
+document.getElementById('edit').onclick=()=>{done.classList.remove('on');f.style.display='';f.scrollIntoView()};
+}
+</script>
+</body>
+</html>
